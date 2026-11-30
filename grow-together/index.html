@@ -1,0 +1,422 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grow Together</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: menú lateral ciruela + área de trabajo clara; pasteles lila, menta, durazno y celeste */
+:root{--bg:#FCF8F4;--card:#fff;--ink:#2A1240;--muted:#6E5C82;--line:#EADFF0;--side:#2A1240;--side-ink:#EBDDF8;--lilac:#E8DAF9;--lilac-s:#7A4DB5;--mint:#CDEBDC;--mint-s:#23704D;--peach:#FBDCC8;--peach-s:#A8501F;--sky:#DCE6FB;--sky-s:#2F4F9A;--btn:#3A1A5C;--btn-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0F29;--card:#261A38;--ink:#F5ECFB;--muted:#B7A5CC;--line:#3A2A52;--side:#120A1E;--lilac:#3C2A5E;--lilac-s:#C9A9F2;--mint:#1F4637;--mint-s:#7FD6AB;--peach:#5A3626;--peach-s:#FFB48A;--sky:#27375E;--sky-s:#9DB7F5;--btn:#B792EE;--btn-ink:#1A0F29;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A0F29;--card:#261A38;--ink:#F5ECFB;--muted:#B7A5CC;--line:#3A2A52;--side:#120A1E;--lilac:#3C2A5E;--lilac-s:#C9A9F2;--mint:#1F4637;--mint-s:#7FD6AB;--peach:#5A3626;--peach-s:#FFB48A;--sky:#27375E;--sky-s:#9DB7F5;--btn:#B792EE;--btn-ink:#1A0F29;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(28px,4vw,40px);margin-bottom:18px}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}a{color:inherit}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--side-ink);position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-block:22px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;line-height:1.05;padding:0 8px 18px;border-bottom:1px solid #ffffff22;margin-bottom:12px}
+.logo svg{width:40px;height:40px;flex:none}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;text-decoration:none;font-weight:600;color:var(--side-ink)}
+.nav:hover{background:#ffffff14}.nav.on{background:#E8DAF9;color:#2A1240;font-weight:700}
+.side .sp{flex:1}
+.seg{display:flex;background:#ffffff14;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;border-radius:10px;padding:8px 6px;font:700 13px 'Plus Jakarta Sans',sans-serif;background:transparent;color:var(--side-ink);cursor:pointer}
+.seg button.on{background:#E8DAF9;color:#2A1240}
+.side select{width:100%;margin-top:8px;padding:8px;border-radius:10px;border:0;font:600 14px 'Plus Jakarta Sans',sans-serif}
+.side small{opacity:.7;font-size:12px;padding:6px 8px}
+.main{min-width:0;padding-block:28px 56px;padding-left:28px;padding-right:max(28px,env(safe-area-inset-right,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.hero{border-radius:24px;background:var(--lilac);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden;margin-bottom:18px;position:relative}
+.hero>div{min-width:0;position:relative}.hero-t{font-size:clamp(28px,4.4vw,44px)}
+.sub{color:var(--muted);margin:8px 0 16px}
+.art{width:170px;height:130px;flex:none}.art.big{width:240px;height:150px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid transparent;border-radius:14px;padding:10px 18px;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;background:var(--card);color:var(--ink)}
+.btn.dk{background:var(--btn);color:var(--btn-ink)}.btn.ghost{border-color:var(--ink);background:transparent}.btn.soft{background:var(--lilac);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:11px}
+.btn:focus-visible,.nav:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--lilac-s);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-weight:700;font-size:13px;background:var(--lilac);color:var(--ink)}
+.chip.mint{background:var(--mint)}.chip.peach{background:var(--peach)}.chip.sky{background:var(--sky)}.chip.lilac{background:var(--lilac)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{display:flex;align-items:center;gap:14px}.stat b{font-size:34px;font-weight:800;line-height:1;display:block}
+.ibox{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ibox.mint{background:var(--mint)}.ibox.sky{background:var(--sky)}.ibox.peach{background:var(--peach)}.ibox.lilac{background:var(--lilac)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--mint-s);border-radius:99px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.row.mint{background:var(--mint)}.row.peach{background:var(--peach)}.row.sky{background:var(--sky)}.row.lilac{background:var(--lilac)}
+.row .t{flex:1;min-width:0;font-weight:700}
+.stack{display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools select,.f select,.f input,.f textarea,textarea{font:500 14px 'Plus Jakarta Sans',sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:90px;resize:vertical}
+.sched{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.wk{display:grid;grid-template-columns:54px repeat(5,minmax(120px,1fr));min-width:700px}
+.dhead{height:40px;display:grid;place-items:center;font-weight:800;background:var(--lilac);border-left:1px solid var(--line);text-transform:capitalize}
+.dbody{position:relative;height:504px;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 55px,var(--line) 55px 56px)}
+.hcol{position:relative;height:504px}.hcol span{position:absolute;right:8px;font-size:12px;font-weight:700;color:var(--muted);transform:translateY(-8px)}
+.lunch{position:absolute;left:0;right:0;top:224px;height:56px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--line) 8px 9px);opacity:.7;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:700}
+.ev{position:absolute;left:4px;right:4px;border:0;border-radius:12px;padding:6px 9px;text-align:left;font:600 12.5px/1.25 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;overflow:hidden}
+.ev b{display:block;font-weight:800;font-size:13px}
+.c-lilac{background:var(--lilac)}.c-mint{background:var(--mint)}.c-peach{background:var(--peach)}.c-sky{background:var(--sky)}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-weight:700}
+.dot{width:14px;height:14px;border-radius:5px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 10px}
+td{padding:10px;border-top:1px solid var(--line);vertical-align:top}.tw{overflow-x:auto}
+.mod{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.mod .top{height:130px;display:grid;place-items:center}.mod .art{width:150px;height:110px}
+.mod .bd{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.guide h3{margin-bottom:10px}.guide ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.steps span{background:var(--sky);border-radius:12px;padding:8px 12px;font-weight:700}.steps i{font-style:normal;opacity:.6}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:800}dd{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two div{padding:12px;border-radius:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;width:100%;cursor:pointer}
+.opt.sel{background:var(--lilac)}.opt.ok{background:var(--mint);border-color:transparent}.opt.no{background:var(--peach);border-color:transparent}
+label.opt{cursor:pointer}
+.seg2{display:inline-flex;gap:6px;flex-wrap:wrap}.seg2 button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 12px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.seg2 button.on{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.seg2 button.on.g{background:var(--mint);color:var(--ink)}.seg2 button.on.y{background:var(--lilac);color:var(--ink)}.seg2 button.on.r{background:var(--peach);color:var(--ink)}
+.stage{display:flex;align-items:center;gap:0;margin-top:10px}.stage button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font:700 13px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;flex:1}
+.stage b{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.stage .done b{background:var(--mint);border-color:var(--mint)}.stage .now b{border-color:var(--lilac-s);background:var(--lilac)}
+.ck{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer;font-weight:600}.ck input{width:20px;height:20px;accent-color:var(--lilac-s)}
+.week5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.week5 .card{padding:14px}
+.mback{position:fixed;inset:0;background:#1a0f2999;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.sheet{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sheet.wide{width:min(760px,100%)}
+.f{display:grid;gap:10px}.f input,.f select{width:100%;min-width:0}.f label{display:grid;gap:4px;font-weight:700;font-size:13px}
+.inv{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:10px 18px;border-radius:99px;font-weight:700;z-index:60}
+.err{color:var(--peach-s);font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.ic{flex:none}
+@media (max-width:860px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{border:0;padding:0 8px 0 0;margin:0;white-space:nowrap}.nav{white-space:nowrap;padding:8px 12px}.side .sp,.side small{display:none}
+.seg{min-width:230px}.side select{margin:0;min-width:170px}
+.main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.g2,.g3,.g4,.g21{grid-template-columns:minmax(0,1fr)}.week5{grid-template-columns:minmax(0,1fr)}
+.hero{flex-direction:column;align-items:flex-start}.art.big{width:200px;height:120px}.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="a-car" viewBox="0 0 200 110"><path d="M10 78Q10 58 34 54L60 30Q66 24 76 24H128Q140 24 148 32L168 54Q192 58 192 78V84Q192 90 186 90H14Q10 90 10 84Z" fill="#9AD3B6"/><path d="M66 54L82 34H104V54Z" fill="#FFF3E3"/><path d="M112 54V34H128L146 54Z" fill="#FFF3E3"/><circle cx="184" cy="70" r="6" fill="#F6B88C"/><circle cx="54" cy="90" r="17" fill="#3B1D57"/><circle cx="54" cy="90" r="6" fill="#FFF3E3"/><circle cx="150" cy="90" r="17" fill="#3B1D57"/><circle cx="150" cy="90" r="6" fill="#FFF3E3"/></symbol>
+<symbol id="a-key" viewBox="0 0 120 170"><circle cx="60" cy="42" r="34" fill="#F6B88C"/><circle cx="60" cy="42" r="12" fill="#FFF3E3"/><rect x="53" y="74" width="14" height="86" rx="5" fill="#F6B88C"/><rect x="67" y="112" width="20" height="11" rx="3" fill="#F6B88C"/><rect x="67" y="134" width="14" height="11" rx="3" fill="#F6B88C"/></symbol>
+<symbol id="a-clip" viewBox="0 0 120 150"><rect x="10" y="14" width="100" height="130" rx="12" fill="#8B5FBF"/><rect x="20" y="28" width="80" height="108" rx="8" fill="#FFF6EA"/><rect x="38" y="4" width="44" height="24" rx="8" fill="#F6B88C"/><g fill="#BFE8D2"><rect x="28" y="50" width="16" height="16" rx="4"/><rect x="28" y="78" width="16" height="16" rx="4"/><rect x="28" y="106" width="16" height="16" rx="4"/></g><g fill="#C9B2EA"><rect x="52" y="55" width="42" height="6" rx="3"/><rect x="52" y="83" width="42" height="6" rx="3"/><rect x="52" y="111" width="42" height="6" rx="3"/></g></symbol>
+<symbol id="a-bub" viewBox="0 0 150 110"><ellipse cx="52" cy="46" rx="44" ry="34" fill="#F9C9A8"/><path d="M26 70L16 96L48 80Z" fill="#F9C9A8"/><g fill="#3B1D57"><circle cx="36" cy="46" r="5"/><circle cx="52" cy="46" r="5"/><circle cx="68" cy="46" r="5"/></g><ellipse cx="102" cy="66" rx="38" ry="30" fill="#BCCBF2"/><path d="M120 90L132 108L104 94Z" fill="#BCCBF2"/></symbol>
+<symbol id="a-cal" viewBox="0 0 110 110"><rect x="10" y="18" width="90" height="84" rx="14" fill="#FFF6EA" stroke="#3B1D57" stroke-width="5"/><path d="M10 40H100" stroke="#3B1D57" stroke-width="5"/><g fill="#8B5FBF"><circle cx="34" cy="62" r="5"/><circle cx="55" cy="62" r="5"/><circle cx="76" cy="62" r="5"/><circle cx="34" cy="82" r="5"/><circle cx="55" cy="82" r="5"/></g><g stroke="#3B1D57" stroke-width="6" stroke-linecap="round"><path d="M32 8V24"/><path d="M78 8V24"/></g></symbol>
+<symbol id="a-leaf" viewBox="0 0 64 64"><path d="M32 6C14 8 8 26 10 44 28 44 40 32 32 6Z" fill="#C9A9F2"/><path d="M34 20C52 20 58 36 54 56 34 54 26 40 34 20Z" fill="#E8DAF9"/></symbol>
+</svg>
+<script>
+/* ===== Datos de ejemplo (ficticios). Lorenips no existe: es un producto inventado para practicar. ===== */
+const TR={pri:{n:'Priscila',role:'Capacitación',c:'lilac'},luc:{n:'Lucía',role:'Cuentas',c:'mint'},mat:{n:'Mateo',role:'Ventas',c:'peach'},sol:{n:'Sol',role:'Calidad',c:'sky'}};
+const PEOPLE={ana:{n:'Ana Ríos',team:'Cuentas'},cam:{n:'Camila Rey',team:'Cuentas'},eva:{n:'Eva Gil',team:'Ventas'},bru:{n:'Bruno Paz',team:'Ventas'}};
+const MODS=[
+{id:'m0',t:'Bienvenida: cultura, políticas y tu rol',team:'Todos',c:'lilac',art:'leaf',min:'1 h 30',banner:'Todo lo que necesitás saber para gestionar desde el primer día',learn:'Entendé cómo trabajamos, qué se espera de vos y dónde encontrar cada cosa.',
+ sec:[{h:'Nuestra cultura',p:'Contenido de muestra para este recorrido: en una implementación real se reemplaza por el manual de cultura de la empresa.',dl:[['Claridad','Decimos lo que sabemos y lo que todavía no verificamos.'],['Cuidado','Detrás de cada consulta hay alguien que necesita seguir trabajando.'],['Responsabilidad','Cada caso queda registrado y con un próximo paso.']]},
+ {h:'Políticas internas (de muestra)',tb:[['Política','Qué significa para vos'],['Datos del cliente','No compartas ni pegues datos sensibles en chats o notas.'],['Promesas','No confirmes modelos, valores ni condiciones sin verificar la fuente vigente.'],['Registro','Todo contacto queda registrado el mismo día.'],['Escalamiento','Lo urgente va por chat a tu Team Lead; el resto, por ticket.'],['Fuentes','Usá solo contenido de la base de conocimiento con fecha de revisión visible.']]},
+ {h:'Voz y tono',li:['Cercana y profesional: hablamos de vos, sin formalidades de más.','Clara: frases cortas y sin jerga interna.','Honesta: si algo falta verificar, lo decimos y decimos cuándo volvemos.'],two:['Eso no depende de mí, tenés que llamar a otro lado.','Lo reviso con el área que corresponde y te escribo hoy antes de las 17 con el próximo paso.']},
+ {h:'Qué se espera de tu rol',dl:[['Cuentas','Mantener las cuentas al día, coordinar turnos y derivar a tiempo.'],['Ventas','Entender la necesidad, explicar planes y condiciones, registrar y dar seguimiento.'],['En ambos','Consultar la fuente, registrar cada gestión y mejorar con las devoluciones.']]},
+ {h:'Tus primeras semanas',steps:['Semana 1: conocer y practicar','Semana 2: shadowing','Semanas 3 y 4: atención acompañada','Supervisión']},
+ {h:'Cómo se miden tu trabajo y tu aprendizaje',dl:[['Calidad de la gestión','Auditoría de registro, comunicación y derivación.'],['Evaluaciones','Opción múltiple y respuesta escrita por módulo.'],['Autonomía','Nivel observado en el shadowing: autónoma, con guía o requiere práctica.'],['Satisfacción y recontactos','Dan contexto sobre la experiencia del cliente.']],p:'Las metas numéricas las define cada equipo; en esta demo no se inventan.'},
+ {h:'Recursos a mano',tb:[['Recurso','Para qué','Dónde'],['Base de conocimiento','Procedimientos y respuestas modelo','Herramientas, accesos directos'],['Guía de voz y tono','Cómo escribir y qué decir','Módulo de bienvenida'],['Mesa de ayuda','Accesos y problemas técnicos','Ticket'],['Chat del equipo','Dudas rápidas','Canal de tu equipo'],['Calendario y Meet','Capacitaciones y shadowing','Mis horarios'],['Contactos por tema','A quién escribir según el caso','Accesos y canales de contacto']]}],
+ cs:{q:'Un cliente escribe: "Ya me dijeron tres cosas distintas". ¿Cómo respondés?',o:[['Eso lo dijo otra persona, yo no tengo nada que ver.',0,'Descarga la responsabilidad y no resuelve.'],['Entiendo que es confuso. Voy a verificar la información vigente y te escribo hoy antes de las 17 con una única respuesta.',1,'Reconoce, verifica la fuente y fija un próximo paso con hora.'],['Mañana te lo soluciono seguro.',0,'Promete sin verificar.']]},
+ qz:[{q:'¿Qué hacés antes de confirmar un valor o una condición?',o:['Lo confirmo de memoria para ser rápida','Verifico la fuente vigente','Le pregunto al cliente qué le dijeron antes'],a:1},{q:'¿Cuál es una respuesta con nuestro tono?',o:['Eso no es mi área.','Lo reviso para no darte un dato equivocado y te cuento hoy.','Debe dirigirse al sector correspondiente.'],a:1}],
+ w:{q:'Reescribí con nuestro tono: "No sé, eso lo ve otra área."',cr:['Es cercana y clara','Es honesta sobre lo que falta verificar','Cierra con un próximo paso']}},
+{id:'m1',t:'Conocé el producto',team:'Todos',c:'mint',art:'key',min:'1 h 30',banner:'Lorenips · Guía de bienvenida',learn:'Explicá el servicio con tus palabras.',
+ sec:[{h:'Qué es Lorenips',p:'Lorenips es un servicio ficticio de autos por suscripción: la persona elige un auto, paga una cuota mensual y no se ocupa del seguro ni del mantenimiento. Lo usamos como ejemplo para este recorrido; todos los valores son de muestra.'},
+ {h:'Quién lo usa',li:['Personas que necesitan auto pero no quieren comprarlo.','Empresas chicas que arman una flota de 2 a 5 vehículos.']},
+ {h:'Qué incluye la cuota',li:['Seguro del vehículo.','Mantenimiento programado en talleres adheridos.','Asistencia en ruta las 24 horas.','Cambio de vehículo con aviso previo.']},
+ {h:'El recorrido del cliente',steps:['Consulta','Alta de cuenta','Entrega del auto','Uso y mantenimiento','Renovación o devolución']},
+ {h:'Palabras que vas a escuchar',dl:[['Cuenta','Registro del cliente con su plan y su vehículo.'],['Oportunidad','Consulta de alguien que todavía no es cliente.'],['Turno','Cita en taller para mantenimiento.'],['Derivación','Pasar un caso al área que corresponde, con los datos completos.'],['Renovación','Continuar la suscripción al terminar el plazo.']]}],
+ cs:{q:'Un cliente escribe: "¿El mantenimiento lo pago aparte?" ¿Qué respondés?',o:[['No, el mantenimiento programado está incluido en la cuota. Si necesitás un turno, te ayudo a coordinarlo.',1,'Responde la duda, aclara que es el programado y ofrece el siguiente paso.'],['Depende, fijate en el contrato.',0,'Manda al cliente a buscar solo una respuesta que ya conocés.'],['Sí, se paga en el taller.',0,'Dato incorrecto: genera un reclamo después.']]},
+ qz:[{q:'¿Qué incluye la cuota mensual de Lorenips?',o:['Solo el alquiler del auto','Seguro, mantenimiento programado y asistencia en ruta','Combustible y peajes'],a:1},{q:'¿Cuál es el orden del recorrido del cliente?',o:['Alta de cuenta, consulta, entrega, devolución','Consulta, alta de cuenta, entrega, uso y mantenimiento, renovación o devolución','Entrega, consulta, alta de cuenta, renovación'],a:1}],
+ w:{q:'Explicale Lorenips a un cliente que no lo conoce, en tres oraciones.',cr:['Es exacto con lo que incluye la cuota','Usa palabras simples, sin jerga','Cierra con un próximo paso']}},
+{id:'m2',t:'Herramientas y registro',team:'Todos',c:'peach',art:'clip',min:'1 h 30',banner:'Tus herramientas y cómo registrar',learn:'Sabé qué herramienta usar y dejá cada caso listo para que otra persona lo continúe.',
+ sec:[{h:'Tus herramientas',tb:[['Herramienta','Para qué','Cuándo'],['Lorenips Hub','Cuentas, oportunidades y registro de gestiones','En cada contacto con un cliente'],['Mesa de ayuda','Pedidos internos y problemas técnicos','Cuando algo no funciona o necesitás un acceso'],['Chat del equipo','Consultas rápidas con tu equipo y tu Team Lead','Dudas del día a día'],['Calendario y Meet','Capacitaciones, shadowing y reuniones','Para ver tus horarios y entrar a las videollamadas'],['Base de conocimiento','Procedimientos y respuestas modelo','Antes de preguntar: buscá primero acá']]},
+ {h:'Cómo registrar una gestión',li:['Registrá durante el contacto o apenas termina.','Escribí qué pasó, qué se acordó y el próximo paso con fecha.','Un contacto, un registro.','No pegues datos sensibles completos (documento, tarjeta) en las notas.']},
+ {h:'Un registro mal y uno bien',two:['Cliente llamó, quiere cambio.','03/12 · Cliente pide cambiar su auto por uno más grande. Se le explicó que el cambio requiere aviso de 30 días. Próximo paso: enviarle opciones de vehículos antes del viernes 04/12.']}],
+ cs:{q:'Terminaste una llamada. ¿Cuál es el mejor registro?',o:[['Cliente quiere turno.',0,'Falta el motivo, los datos y el próximo paso.'],['Cliente pide turno por ruido al frenar. Se pidió patente y disponibilidad. Turno propuesto el martes a las 10. Próximo paso: confirmarlo por mail hoy.',1,'Tiene qué pasó, qué se acordó y el próximo paso con fecha.'],['Llamó por un tema del auto, ya está resuelto.',0,'No dice qué tema ni cómo se resolvió.']]},
+ qz:[{q:'¿Qué debe tener toda nota de registro?',o:['Solo el nombre del cliente','Qué pasó, qué se acordó y el próximo paso','El número completo de la tarjeta'],a:1},{q:'Tenés una duda de procedimiento. ¿Qué hacés primero?',o:['Buscar en la base de conocimiento y, si no está, preguntar en el chat del equipo','Improvisar una respuesta','Esperar a que el cliente llame de nuevo'],a:0}],
+ w:{q:'Reescribí este registro para que otra persona pueda continuar el caso: "Cliente llamó, quiere cambio."',cr:['Dice qué pasó y qué se acordó','Incluye el próximo paso con fecha','No incluye datos sensibles']}},
+{id:'m3',t:'Accesos y canales de contacto',team:'Todos',c:'sky',art:'bub',min:'1 h',banner:'Accesos y a quién escribir',learn:'Dejá todo habilitado el primer día y sabé a quién acudir según el tema.',
+ sec:[{h:'Accesos de tu primer día',tb:[['Acceso','Cómo se pide','Tiempo (de ejemplo)'],['Lorenips Hub','Ticket en la mesa de ayuda, categoría "Alta de usuario"','1 día hábil'],['Correo y calendario','Lo crea sistemas antes de tu ingreso','Primer día'],['Chat del equipo','Invitación de tu Team Lead','Primer día'],['Base de conocimiento','Se habilita con el rol de tu equipo','1 día hábil'],['Mesa de ayuda','Con tu usuario de correo','Primer día']]},
+ {h:'A quién escribir según el tema',tb:[['Si necesitás…','Escribí a…','Por dónde'],['Entender un procedimiento','Capacitación o la capacitadora de tu equipo','Chat del equipo'],['Un acceso que no funciona','Mesa de ayuda','Ticket'],['Resolver un reclamo o una excepción','Tu Team Lead','Chat, si es urgente'],['Cambiar un turno o pedir un día','Tu Team Lead','Correo o chat'],['Avisar que falta algo en la base de conocimiento','Capacitación','Chat del equipo']]},
+ {h:'Horarios y urgencias',li:['Lunes a viernes, de 9 a 18, en oficina.','Almuerzo de 13 a 14.','Urgente: chat a tu Team Lead. No urgente: ticket en la mesa de ayuda.']}],
+ cs:{q:'Son las 9:15, un cliente espera y no podés entrar al Hub. ¿Qué hacés?',o:[['Esperás a ver si se arregla solo.',0,'El cliente queda sin respuesta y nadie se entera.'],['Le avisás al cliente que retomás en minutos, abrís un ticket urgente y avisás a tu Team Lead por chat.',1,'Cuida al cliente y activa a quien puede resolverlo.'],['Le pedís que llame más tarde, sin registrar nada.',0,'Se pierde el contacto y no queda registro.']]},
+ qz:[{q:'Un acceso no funciona. ¿Dónde lo reportás?',o:['En la mesa de ayuda','A un compañero, de palabra','En el registro del cliente'],a:0},{q:'Tenés un reclamo que necesita una excepción. ¿A quién escribís?',o:['A Capacitación','A tu Team Lead','Al cliente, para que reclame de nuevo'],a:1}],
+ w:{q:'Armá tu mapa de contactos: a quién escribirías y por qué canal si (1) se cae un acceso, (2) tenés una duda de procedimiento, (3) un cliente reclama.',cr:['Elige la persona o área correcta en cada caso','Distingue lo urgente de lo que no lo es','Nombra el canal']}},
+{id:'m4',t:'Cuentas y mantenimiento',team:'Cuentas',c:'mint',art:'car',min:'2 h',banner:'Cuentas: alta, turnos y derivaciones',learn:'Abrí y mantené una cuenta, coordiná un turno y derivá a tiempo.',
+ sec:[{h:'Qué verificar al abrir una cuenta',li:['Titular y datos de contacto.','Plan contratado.','Vehículo asignado y patente.','Próximo mantenimiento programado.']},
+ {h:'Cómo coordinar un turno',steps:['Pedir patente y motivo','Ofrecer dos horarios','Confirmar por escrito','Registrar y fijar seguimiento']},
+ {h:'Cuándo derivar',tb:[['Situación','Qué hacés'],['Falla que afecta la seguridad (frenos, dirección)','Indicás no circular y derivás a asistencia de inmediato'],['Siniestro','Derivás al área de siniestros con los datos del hecho'],['Segundo reclamo por el mismo tema','Derivás a tu Team Lead con el historial'],['Consulta de procedimiento conocida','Resolvés vos y registrás']]}],
+ cs:{q:'Un cliente cuenta que el auto "tiembla al frenar" y pide turno para la semana próxima.',o:[['Le das turno para la semana próxima y cerrás el caso.',0,'No evalúa el riesgo.'],['Le preguntás si puede circular con seguridad. Si hay riesgo, le indicás no usarlo y derivás a asistencia; si no, coordinás un turno prioritario y registrás.',1,'Prioriza la seguridad y deja el caso registrado.'],['Le decís que es normal y que espere al próximo mantenimiento.',0,'Minimiza un posible riesgo.']]},
+ qz:[{q:'¿Qué hacés ante una falla que afecta la seguridad?',o:['Das turno normal','Indicás no circular y derivás a asistencia','Esperás al próximo mantenimiento'],a:1},{q:'¿Qué ofrecés al coordinar un turno?',o:['Un solo horario','Dos horarios posibles','Ninguno: el cliente elige'],a:1}],
+ w:{q:'Un cliente tiene su segundo reclamo por el mismo ruido. ¿Qué verificás antes de derivar y qué le decís?',cr:['Revisa el historial antes de derivar','Deriva con los datos completos','Le explica al cliente qué sigue y cuándo']}},
+{id:'m5',t:'Ventas y condiciones',team:'Ventas',c:'peach',art:'car',min:'2 h',banner:'Ventas: planes, condiciones y seguimiento',learn:'Conducí una consulta desde la necesidad del cliente hasta el seguimiento.',
+ sec:[{h:'Planes de muestra',tb:[['Plan','Para quién','Incluye'],['Urbano','Uso en ciudad','Seguro, mantenimiento y asistencia'],['Ruta','Viajes frecuentes','Todo lo de Urbano, con más kilómetros'],['Flota','Empresas de 2 a 5 autos','Gestión centralizada y factura única']],p:'Planes y valores ficticios, solo para practicar.'},
+ {h:'Condiciones que tenés que poder explicar',li:['Plazo mínimo de 12 meses.','Kilómetros incluidos por mes según el plan.','Cambio de vehículo con 30 días de aviso.','Devolución al terminar el plazo, con el auto en buen estado.']},
+ {h:'Cómo conducís una consulta',steps:['Preguntar para qué usa el auto','Recomendar un plan','Explicar las condiciones','Registrar y fijar seguimiento']}],
+ cs:{q:'Un cliente dice: "Comprar me sale más barato".',o:[['Le bajás el precio sin preguntar.',0,'Cede valor sin entender su necesidad.'],['Le preguntás cuánto usa el auto y qué gastos tendría con uno propio (seguro, patente, mantenimiento), y mostrás qué incluye la cuota.',1,'Parte de la necesidad y compara con datos.'],['Le decís que está equivocado.',0,'Confronta en lugar de explorar.']]},
+ qz:[{q:'¿Qué hacés antes de recomendar un plan?',o:['Preguntar para qué usa el auto','Ofrecer el más caro','Pedir que decida solo'],a:0},{q:'¿Cuánto aviso requiere un cambio de vehículo (condición de muestra)?',o:['Ninguno','30 días','6 meses'],a:1}],
+ w:{q:'Un cliente duda entre Urbano y Ruta. ¿Qué le preguntás y cómo le explicás la diferencia?',cr:['Hace preguntas sobre el uso','Explica la diferencia con claridad','Registra la oportunidad y fija seguimiento']}},
+{id:'m6',t:'Calidad y escalamiento',team:'Todos',c:'lilac',art:'cal',min:'1 h 30',banner:'Cómo se mira una gestión y cómo se escala',learn:'Entendé qué se observa en tu práctica y cómo derivar bien.',
+ sec:[{h:'Qué miramos en una gestión',dl:[['Registro','Se entiende y permite continuar el caso.'],['Comunicación','Claridad, tono y próximo paso para el cliente.'],['Derivación','Va al área correcta, con motivo y datos.']]},
+ {h:'Cómo se acompaña tu práctica',steps:['Observación','Práctica guiada','Supervisión']},
+ {h:'Niveles',li:['Autónoma: lo hacés sin ayuda.','Con guía: lo hacés con apoyo de tu capacitadora.','Requiere práctica: lo reforzamos con casos simulados.']},
+ {h:'Una buena derivación incluye',li:['Motivo en una línea.','Datos del cliente y del vehículo.','Qué se le dijo al cliente.','Qué se espera del área.']}],
+ cs:{q:'Derivás un caso a Siniestros. ¿Qué mensaje escribís?',o:[['Cliente tuvo un choque, ver.',0,'Faltan datos y qué se espera.'],['Cliente X, patente Y. Choque leve ayer. Se le indicó no mover el auto. Pedimos contacto del perito hoy.',1,'Motivo, datos, lo dicho al cliente y lo esperado.'],['¡Urgente! Llamar.',0,'No dice a quién ni por qué.']]},
+ qz:[{q:'¿Qué significa el nivel "Con guía"?',o:['Lo hacés sin ayuda','Lo hacés con apoyo de tu capacitadora','No lo hiciste'],a:1},{q:'¿Qué incluye una buena derivación?',o:['Solo el nombre del cliente','Motivo, datos y qué se le dijo al cliente','Un mensaje urgente sin detalles'],a:1}],
+ w:{q:'Escribí el mensaje de derivación de un cliente con su segundo reclamo por un ruido en la suspensión.',cr:['Motivo claro en una línea','Datos y antecedentes del caso','Dice qué se espera del área']}}];
+const FW=[['Lunes',['Bienvenida: cultura, políticas y tu rol','Conocé el producto','Accesos listos con tu Team Lead','Presentación del equipo']],['Martes',['Herramientas y registro','Primer registro de práctica']],['Miércoles',['Accesos y canales','Módulo de tu equipo, parte 1']],['Jueves',['Módulo de tu equipo, parte 2','Casos simulados con tu capacitadora']],['Viernes',['Calidad y escalamiento','Evaluación integradora','Charla de cierre de semana']]];
+/* Hipótesis a investigar: ejemplos ficticios para la demo. */
+const HALL0=[['h1','Alquiler y Rent to Own','Confusión entre modalidades o condiciones.','Conversaciones, evaluaciones y consultas a Escalaciones.','Comparativa breve y práctica de explicación al cliente.'],
+['h2','Flota y disponibilidad','Confirmación de un modelo antes de verificarlo.','Casos con diferencias entre lo ofrecido y lo disponible.','Ejercicio de consulta de flota y comunicación de alternativas.'],
+['h3','Tarifas y promociones','Uso de valores anteriores o aplicación incorrecta de beneficios.','Errores de cotización y reclamos asociados.','Guía de verificación y práctica con campañas.'],
+['h4','Requisitos de ingreso','Información incompleta o mezcla de condiciones entre ciudades.','Recontactos por documentación faltante y feedback operativo.','Checklist por ciudad y producto y simulación de ingreso.'],
+['h5','Seguro y mantenimiento','Explicaciones demasiado amplias sobre lo incluido.','Auditorías, consultas recurrentes y derivaciones.','Casos sobre alcance del servicio y consulta de condiciones.'],
+['h6','Consultas de inversión','Uso de respuestas para inversores en conversaciones con conductores.','Muestras de interacciones y errores de clasificación.','Actividad para reconocer perfiles y circuitos.'],
+['h7','Herramientas y registro','Información insuficiente para continuar un caso.','Registros incompletos y devoluciones de otras áreas.','Práctica en herramienta con devolución estructurada.']];
+const mkHall=()=>HALL0.map(r=>({id:r[0],t:r[1],hip:r[2],ev:r[3],acc:r[4],st:r[0]==='h1'?'inv':'hip',causa:'',cas:'',rev:'',f:r[0]==='h1'?{sit:'Consulta sobre acceso al auto propio.',esp:'Diferenciar alquiler y Rent to Own y verificar condiciones.',ocu:'Se presentó la compra como resultado automático del alquiler.',evi:'Fragmento de conversación y fuente vigente.',imp:'Expectativa incorrecta que puede generar un reclamo.',rv:'Nueva práctica y auditoría de casos comparables.'}:{}}));
+const HST=[['hip','Hipótesis','sky'],['inv','En investigación','lilac'],['conf','Confirmado','peach'],['desc','Descartado','mint']];
+const CAUSAS=[['','Sin determinar'],['conoc','Desconocimiento'],['cont','Contenido ambiguo o desactualizado'],['acc','Dificultad para acceder a la herramienta o a la fuente']];
+const ACCS={'':'Se define después de diagnosticar la causa.',conoc:'Refuerzo con práctica y devolución del referente.',cont:'Corregir la guía con su responsable y publicar el cambio.',acc:'Resolver el acceso con el área responsable.'};
+const SIT=['Escalamiento de una solicitud','Coordinación de un turno','Presentación de planes'];
+const LV=[['auto','Autónoma','g'],['guia','Con guía','y'],['prac','Requiere práctica','r']];
+const CR=[[2,'Logrado','g'],[1,'En camino','y'],[0,'A reforzar','r']];
+const E=(id,t,tr,team,d,s,dur)=>({id,t,w:tr,team,d,s,dur});
+function seed(){return{v:3,mode:'cap',me:'ana',done:{'ana:m0':1,'ana:m1':1,'ana:m2':1,'cam:m0':1,'cam:m1':1,'eva:m0':1,'eva:m1':1,'eva:m2':1},chk:{},wk:{},cases:{},week:0,fTeam:'Todos',fTr:'Todos',evf:'pend',selEval:'e1',shP:'ana',nid:20,
+evals:[{id:'e1',p:'ana',m:'m1',mc:[1,1],w:'Lorenips es un servicio de autos por suscripción. Pagás una cuota mensual que incluye seguro, mantenimiento y asistencia. Si querés, te muestro los planes disponibles.',st:'pend',fb:'',cr:{}},
+{id:'e2',p:'cam',m:'m1',mc:[1,0],w:'Es un alquiler de autos.',st:'rev',fb:'Buen punto de partida. Sumá qué incluye la cuota y cerrá con un próximo paso para el cliente.',cr:{0:0,1:1,2:0}},
+{id:'e3',p:'eva',m:'m2',mc:[1,0],w:'Cliente llamó. Quiere cambiar el auto. Se le explicó el plazo de aviso. Falta enviarle opciones.',st:'pend',fb:'',cr:{}}],
+shadow:{ana:{sit:0,lv:{r:'auto',c:'auto',d:'guia'},obs:'Registró la solicitud y explicó el próximo paso. Necesitó guía para decidir cuándo derivar.',st:1},cam:{sit:1,lv:{r:'guia',c:'auto',d:'prac'},obs:'Buen tono con el cliente. El registro quedó corto: faltó el próximo paso con fecha.',st:1},eva:{sit:2,lv:{r:null,c:null,d:null},obs:'',st:0},bru:{sit:2,lv:{r:null,c:null,d:null},obs:'',st:0}},
+hall:mkHall(),selH:'h1',ref:[{id:'r1',origin:'',topic:'Cuándo derivar una solicitud',task:'Resolver dos casos simulados',crit:'Deriva correctamente según el tipo de solicitud.',items:[{p:'ana',sc:2},{p:'cam',sc:1},{p:'eva',sc:null}]}],
+events:[E('ev1','Conocé el producto','pri','Todos','2026-11-30',9,1.5),E('ev2','Ventas y condiciones','mat','Ventas','2026-11-30',14,1.5),E('ev3','Cuentas y mantenimiento','luc','Cuentas','2026-12-01',11,1.5),E('ev4','Calidad y escalamiento','sol','Todos','2026-12-01',16,1.5),E('ev5','Cuentas y mantenimiento','luc','Cuentas','2026-12-02',9,1.5),E('ev6','Herramientas y registro','pri','Todos','2026-12-02',14,1.5),E('ev7','Ventas y condiciones','mat','Ventas','2026-12-03',11,1.5),E('ev8','Calidad y escalamiento','sol','Todos','2026-12-03',16,1.5),E('ev9','Accesos y canales de contacto','pri','Todos','2026-12-04',9,1.5),E('ev10','Cuentas y mantenimiento','luc','Cuentas','2026-12-04',14,1.5),
+E('ev11','Repaso de la primera semana','pri','Todos','2026-12-07',9,1),E('ev12','Shadowing guiado','luc','Cuentas','2026-12-08',11,1.5),E('ev13','Shadowing guiado','mat','Ventas','2026-12-09',14,1.5),E('ev14','Refuerzo: cuándo derivar','sol','Todos','2026-12-10',10,1),E('ev15','Cierre del onboarding','pri','Todos','2026-12-11',16,1)]}}
+/* ===== Utilidades y estado ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={home:'M3 11l9-8 9 8M5 10v10h14V10',book:'M2 4h7a3 3 0 013 3v13a2 2 0 00-2-2H2zM22 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z',calendar:'M7 3v4M17 3v4M4 8h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z',layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',users:'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M16 4.1a3.5 3.5 0 010 6.8',clip:'M9 4h6v3H9zM7 5H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1V6a1 1 0 00-1-1h-2M9 14l2 2 4-4',headset:'M4 14v-2a8 8 0 0116 0v2M4 14h3v5H5a1 1 0 01-1-1zM20 14h-3v5h2a1 1 0 001-1zM17 19c0 1.5-2 2-5 2',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',flag:'M5 21V4M5 4h12l-2 4 2 4H5',bars:'M5 20V10M12 20V4M19 20v-7',check:'M5 12l5 5 9-10',arrow:'M5 12h14M13 6l6 6-6 6',copy:'M9 9h10v10H9zM5 15V5h10',video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',mail:'M3 6h18v12H3zM3 7l9 6 9-6',grid:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',search:'M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3'};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const art=(n,c='')=>`<svg class="art ${c}" aria-hidden="true"><use href="#a-${n}" width="100%" height="100%"/></svg>`;
+const KEY='gt-v3';
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===3)return j}catch(e){}return seed()})();
+if(!S.hall){S.hall=mkHall();S.selH='h1';S.ref[0].origin=''}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const dOf=i=>new Date(+i.slice(0,4),+i.slice(5,7)-1,+i.slice(8,10));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fday=i=>{const d=dOf(i);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
+const hh=s=>Math.floor(s)+':'+(s%1?'30':'00');
+const wkDays=w=>[0,1,2,3,4].map(i=>new Date(2026,10,30+7*w+i));
+const ek=(a,b)=>a.d.localeCompare(b.d)||a.s-b.s;
+const meetCode=id=>{let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const L='abcdefghijkmnpqrstuvwxyz';const g=n=>{let s='';for(let i=0;i<n;i++){h=(h*1103515245+12345)>>>0;s+=L[(h>>>8)%L.length]}return s};return g(3)+'-'+g(4)+'-'+g(3)};
+const meetUrl=id=>'https://meet.google.com/'+meetCode(id);
+const modsFor=p=>MODS.filter(m=>m.team==='Todos'||m.team===PEOPLE[p].team);
+const prog=p=>{const ms=modsFor(p);return Math.round(100*ms.filter(m=>S.done[p+':'+m.id]).length/ms.length)};
+const mcScore=e=>{const m=MODS.find(x=>x.id===e.m);return e.mc.filter((a,i)=>a===m.qz[i].a).length};
+const nextSteps=sc=>sc===2?['Pasar a supervisión','mint']:sc===1?['Repasar el registro','peach']:sc===0?['Repetir con guía','peach']:['Agendar práctica','sky'];
+const bar=p=>`<div class="bar" role="img" aria-label="${p}%"><i style="width:${p}%"></i></div>`;
+const evBy=id=>S.events.find(e=>e.id===id);
+const upd=()=>{save();render()};
+let toastT;const toast=t=>{$('#toast').innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').innerHTML='',2200)};
+function copy(t){const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'Copiado':'Seleccioná el texto y copialo')};try{navigator.clipboard.writeText(t).then(()=>toast('Copiado'),fb)}catch(e){fb()}}
+const openM=(h,w)=>{$('#modal').innerHTML=`<div class="mback" data-act="mback"><div class="sheet ${w||''}" role="dialog" aria-modal="true">${h}</div></div>`};
+const closeM=()=>{$('#modal').innerHTML=''};
+const gcal=(e,emails)=>{const a=e.d.replace(/-/g,'')+'T'+pad(Math.floor(e.s))+(e.s%1?'30':'00')+'00',en=e.s+e.dur,b=e.d.replace(/-/g,'')+'T'+pad(Math.floor(en))+(en%1?'30':'00')+'00';
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t+' · Grow Together')+'&dates='+a+'/'+b+'&ctz=America/Argentina/Buenos_Aires&location='+encodeURIComponent(meetUrl(e.id))+'&details='+encodeURIComponent('Capacita: '+TR[e.w].n+'\nEquipo: '+e.team+'\nEnlace de Meet de ejemplo: '+meetUrl(e.id))+(emails?'&add='+encodeURIComponent(emails):'')};
+const rowsTSV=evs=>['Fecha\tDía\tInicio\tFin\tCapacitación\tCapacitador/a\tEquipo\tEnlace Meet (de ejemplo)',...evs.map(e=>[e.d,DN[dOf(e.d).getDay()],hh(e.s),hh(e.s+e.dur),e.t,TR[e.w].n,e.team,meetUrl(e.id)].join('\t'))].join('\n');
+const visEvents=()=>S.events.filter(e=>(S.fTeam==='Todos'||e.team===S.fTeam||e.team==='Todos')&&(S.fTr==='Todos'||e.w===S.fTr)).sort(ek);
+
+/* ===== Estructura ===== */
+const NC=[['resumen','Resumen','home'],['cronograma','Cronograma','calendar'],['materiales','Materiales','layers'],['ingresantes','Ingresantes','users'],['evaluaciones','Evaluaciones','clip'],['shadowing','Shadowing','headset'],['hallazgos','Hallazgos','search'],['refuerzos','Refuerzos','bolt'],['seguimiento','Seguimiento','bars']];
+const NI=[['recorrido','Mi recorrido','flag'],['mis-materiales','Materiales','book'],['mis-horarios','Mis horarios','calendar'],['mis-resultados','Mis resultados','bars']];
+function parse(){const h=location.hash.slice(1);let m=h.match(/^(modulo|evaluar)-(m\d)$/);if(m)return{v:m[1],mid:m[2]};
+ if(NC.some(n=>n[0]===h))return{v:h,mode:'cap'};if(NI.some(n=>n[0]===h))return{v:h,mode:'ing'};return{v:S.mode==='ing'?'recorrido':'resumen'}}
+function render(){const r=parse();if(r.mode&&r.mode!==S.mode){S.mode=r.mode;save()}
+ const cap=S.mode==='cap',nav=cap?NC:NI;let act=r.v;if(r.mid)act=cap?'materiales':'mis-materiales';
+ const V={resumen:vResumen,cronograma:vCron,materiales:vMat,ingresantes:vIng,evaluaciones:vEvals,shadowing:vShad,hallazgos:vHall,seguimiento:vSeg,refuerzos:vRef,recorrido:vRec,'mis-materiales':vMat,'mis-horarios':vHor,'mis-resultados':vRes,modulo:()=>vMod(r.mid),evaluar:()=>vEval(r.mid)}[r.v];
+ $('#app').innerHTML=`<div class="app"><aside class="side"><div class="logo"><svg viewBox="0 0 64 64"><use href="#a-leaf" width="100%" height="100%"/></svg><span>Grow<br>Together</span></div>
+ ${nav.map(n=>`<a class="nav ${n[0]===act?'on':''}" href="#${n[0]}" ${n[0]===act?'aria-current="page"':''}>${ic(n[2])}${n[1]}</a>`).join('')}
+ <div class="sp"></div><div class="seg" role="group" aria-label="Vista"><button class="${cap?'on':''}" data-act="mode" data-m="cap">Capacitación</button><button class="${cap?'':'on'}" data-act="mode" data-m="ing">Ingresante</button></div>
+ ${cap?'':`<select data-chg="me" aria-label="Ingresante">${Object.entries(PEOPLE).map(([k,p])=>`<option value="${k}" ${k===S.me?'selected':''}>${p.n} · ${p.team}</option>`).join('')}</select>`}
+ <small>Demo con datos ficticios.</small><button class="btn sm ghost" style="color:var(--side-ink);border-color:#ffffff44" data-act="reset">Reiniciar demo</button></aside><main class="main">${V()}</main></div>`}
+window.addEventListener('hashchange',()=>{closeM();render();window.scrollTo(0,0)});
+
+/* ===== Panel de capacitación ===== */
+function vResumen(){const pend=S.evals.filter(e=>e.st==='pend').length,nr=S.ref.reduce((n,r)=>n+r.items.filter(i=>i.sc===null||i.sc<2).length,0),up=[...S.events].sort(ek).slice(0,3),r=S.ref[0];
+ return `<h1>Panel de capacitación</h1><section class="hero"><div><h2 class="hero-t">Onboarding de<br>Cuentas y Ventas</h2><p class="sub">Producto de práctica: Lorenips (ficticio)</p><a class="btn dk" href="#cronograma">Ver cronograma</a></div>${art('clip','big')}</section>
+ <div class="grid g4" style="margin-bottom:16px"><div class="card stat"><div class="ibox mint">${ic('users',26)}</div><div>Ingresantes en curso<b>${Object.keys(PEOPLE).length}</b></div></div><div class="card stat"><div class="ibox sky">${ic('clip',26)}</div><div>Evaluaciones por revisar<b>${pend}</b></div></div><div class="card stat"><div class="ibox peach">${ic('bolt',26)}</div><div>Refuerzos pendientes<b>${nr}</b></div></div><div class="card stat"><div class="ibox lilac">${ic('search',26)}</div><div>Hallazgos en investigación<b>${S.hall.filter(h=>h.st==='inv').length}</b></div></div></div>
+ <div class="grid g21"><div class="card"><h3 style="margin-bottom:12px">Próximas capacitaciones</h3><div class="stack">${up.map(e=>`<button class="row ${TR[e.w].c}" data-act="ev" data-id="${e.id}">${ic('calendar',18)}<span>${fday(e.d)}</span><span class="t">${esc(e.t)}</span><span class="chip">${TR[e.w].n}</span></button>`).join('')}</div></div>
+ <div class="card" style="background:var(--lilac);border:0"><p class="note">Tema a reforzar</p><h2 style="margin:6px 0 12px">${esc(r.topic)}</h2>${r.origin?`<p class="note" style="margin-bottom:12px">Nace del hallazgo: ${esc(S.hall.find(h=>h.id===r.origin).t)}</p>`:''}<a class="btn dk sm" href="#refuerzos">Ver seguimiento</a></div></div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-bottom:12px">Avance por ingresante</h3><div class="grid g2">${Object.entries(PEOPLE).map(([k,p])=>`<div><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span>${p.n} · ${p.team}</span><span>${prog(k)}%</span></div>${bar(prog(k))}</div>`).join('')}</div><p class="note" style="margin-top:12px">Datos de ejemplo. El avance cuenta los módulos marcados como vistos.</p></div>`}
+
+function vCron(){const days=wkDays(S.week),evs=visEvents(),d0=days[0],d4=days[4];
+ const cols=days.map(d=>{const i=ymd(d);return `<div><div class="dhead">${DN[d.getDay()]} ${d.getDate()}</div><div class="dbody"><div class="lunch">Almuerzo</div>${evs.filter(e=>e.d===i).map(e=>`<button class="ev c-${TR[e.w].c}" style="top:${(e.s-9)*56+2}px;height:${e.dur*56-4}px" data-act="ev" data-id="${e.id}"><b>${esc(e.t)}</b>${TR[e.w].n}<br>${hh(e.s)}–${hh(e.s+e.dur)}</button>`).join('')}</div></div>`}).join('');
+ const hrs=[9,10,11,12,13,14,15,16,17,18].map(h=>`<span style="top:${(h-9)*56}px">${pad(h)}:00</span>`).join('');
+ return `<h1>Cronograma de capacitación</h1><div class="tools"><button class="btn sm soft" data-act="wk" data-d="-1" aria-label="Semana anterior">‹</button><b>${d0.getDate()} ${MN[d0.getMonth()]} – ${d4.getDate()} ${MN[d4.getMonth()]} ${d4.getFullYear()}</b><button class="btn sm soft" data-act="wk" data-d="1" aria-label="Semana siguiente">›</button>
+ <select data-chg="fteam" aria-label="Equipo">${['Todos','Cuentas','Ventas'].map(t=>`<option ${S.fTeam===t?'selected':''}>${t}</option>`).join('')}</select>
+ <select data-chg="ftr" aria-label="Capacitador"><option value="Todos">Todos los capacitadores</option>${Object.entries(TR).map(([k,t])=>`<option value="${k}" ${S.fTr===k?'selected':''}>${t.n}</option>`).join('')}</select>
+ <span style="flex:1"></span><button class="btn sm dk" data-act="newev">${ic('plus',16)}Nueva capacitación</button><button class="btn sm soft" data-act="sheets">${ic('grid',16)}Pasar a Sheets</button></div>
+ <div class="sched"><div class="wk"><div><div style="height:40px"></div><div class="hcol">${hrs}</div></div>${cols}</div></div>
+ <div class="leg">Capacitadores:${Object.values(TR).map(t=>`<span class="chip ${t.c}"><i class="dot" style="background:var(--${t.c}-s)"></i>${t.n} · ${t.role}</span>`).join('')}</div><p class="note" style="margin-top:8px">Tocá una capacitación para ver el enlace de Meet, invitar por mail o agregarla a Google Calendar.</p>`}
+
+function vMat(){const ing=S.mode==='ing',ms=ing?modsFor(S.me):MODS;
+ return `<h1>Materiales</h1><p class="muted" style="margin:-8px 0 18px;max-width:60ch">Cada módulo tiene una guía, un caso simulado y una evaluación de 2 preguntas de opción múltiple y una respuesta escrita.</p><div class="grid g3">${ms.map(m=>`<article class="card mod"><div class="top c-${m.c}">${art(m.art)}</div><div class="bd"><span class="chip ${m.team==='Todos'?'lilac':'sky'}" style="align-self:flex-start">${m.team==='Todos'?'Base común':m.team}</span><h3>${m.t}</h3><p class="muted">${esc(m.learn)}</p><p class="note">Guía · Caso simulado · Evaluación · ${m.min}</p>${ing&&S.done[S.me+':'+m.id]?'<span class="chip mint" style="align-self:flex-start">'+ic('check',14)+' Visto</span>':''}<a class="btn dk sm" style="align-self:flex-start;margin-top:auto" href="#modulo-${m.id}">Abrir módulo ${ic('arrow',16)}</a></div></article>`).join('')}</div>`}
+
+function secHtml(s){let b='';if(s.p)b+=`<p>${esc(s.p)}</p>`;if(s.li)b+=`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(s.steps)b+=`<div class="steps">${s.steps.map((x,i)=>(i?'<i>→</i>':'')+`<span>${esc(x)}</span>`).join('')}</div>`;
+ if(s.dl)b+=`<dl>${s.dl.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
+ if(s.two)b+=`<div class="two"><div class="c-peach"><b>Mal</b><p>${esc(s.two[0])}</p></div><div class="c-mint"><b>Bien</b><p>${esc(s.two[1])}</p></div></div>`;
+ if(s.tb)b+=`<div class="tw"><table><thead><tr>${s.tb[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.tb.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return `<section class="card guide"><h3>${esc(s.h)}</h3>${b}</section>`}
+
+function vMod(id){const m=MODS.find(x=>x.id===id),ing=S.mode==='ing',k=S.me+':'+id,sel=S.cases[k];
+ const caseH=m.cs.o.map((o,i)=>`<button class="opt ${sel===i?(o[1]?'ok':'no'):''}" data-act="case" data-m="${id}" data-i="${i}"><span>${esc(o[0])}${sel===i?`<br><b>${o[1]?'✓ Correcta. ':'✗ Probá de nuevo. '}</b>${esc(o[2])}`:''}</span></button>`).join('');
+ const ck=['Producto','Procedimiento','Próximo paso'].map((t,i)=>`<label class="ck"><input type="checkbox" data-chg="chk" data-k="${k}:${i}" ${S.chk[k+':'+i]?'checked':''}>${t}</label>`).join('');
+ return `<p><a href="#${ing?'mis-materiales':'materiales'}" class="muted">← Materiales</a></p><h1 style="margin-top:8px">${m.t}</h1><section class="hero c-${m.c}" style="background:var(--${m.c})"><div><h2>${esc(m.banner)}</h2><p class="sub" style="margin-bottom:0">${m.min} · ${m.team==='Todos'?'Base común':m.team}</p></div>${art(m.art)}</section>
+ <div class="grid g21"><div class="stack"><section class="card"><h3>Qué vas a aprender</h3><p style="margin-top:8px"><span class="chip mint">${esc(m.learn)}</span></p></section>${m.sec.map(secHtml).join('')}<section class="card"><h3 style="margin-bottom:6px">Practicá con un caso</h3><p style="margin-bottom:12px">${esc(m.cs.q)}</p><div class="stack">${caseH}</div></section></div>
+ <div class="stack" style="align-self:start;position:sticky;top:16px"><section class="card"><h3 style="margin-bottom:6px">Antes de seguir</h3>${ck}</section>
+ ${ing?`<button class="btn ghost" data-act="seen" data-m="${id}">${S.done[k]?'✓ Visto':'Marcar como visto'}</button><a class="btn dk" href="#evaluar-${id}">Hacer evaluación</a>`:`<a class="btn dk" href="#evaluar-${id}">Ver evaluación</a><p class="note">Vista previa del material. Las casillas y el caso se guardan por ingresante.</p>`}</div></div>`}
+
+function vEval(id){const m=MODS.find(x=>x.id===id),ing=S.mode==='ing',ex=S.evals.find(e=>e.p===S.me&&e.m===id);
+ return `<p><a href="#modulo-${id}" class="muted">← ${m.t}</a></p><h1 style="margin-top:8px">Evaluación: ${m.t}</h1><form data-form="eval" data-m="${id}" class="grid g2"><section class="card"><h3 style="margin-bottom:12px">Opción múltiple</h3>${m.qz.map((q,i)=>`<fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:800;margin-bottom:8px">${esc(q.q)}</legend><div class="stack">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${ex&&ex.mc[i]===j?'checked':''} ${ing?'required':'disabled'}>${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}</section>
+ <section class="card"><h3 style="margin-bottom:6px">Respuesta escrita</h3><p style="margin-bottom:10px">${esc(m.w.q)}</p><textarea id="wans" ${ing?'':'disabled'} aria-label="Tu respuesta">${esc(ex?ex.w:'')}</textarea><p class="note" style="margin:10px 0 4px">Se revisa con estos criterios:</p><ul style="margin:0 0 12px;padding-left:20px">${m.w.cr.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${ing?`<button class="btn dk" type="submit">${ex?'Volver a enviar':'Enviar evaluación'}</button>`:'<p class="note">Vista previa: la evaluación se completa desde la vista Ingresante.</p>'}</section></form>`}
+function vIng(){return `<h1>Ingresantes</h1><div class="card tw"><table><thead><tr><th>Persona</th><th>Equipo</th><th style="min-width:140px">Avance</th><th>Evaluaciones</th><th>Shadowing</th><th>Refuerzo</th></tr></thead><tbody>${Object.entries(PEOPLE).map(([k,p])=>{const ev=S.evals.filter(e=>e.p===k),pe=ev.filter(e=>e.st==='pend').length,sh=S.shadow[k],it=S.ref.flatMap(r=>r.items).find(i=>i.p===k),ns=it?nextSteps(it.sc):null;
+ return `<tr><td><b>${p.n}</b></td><td>${p.team}</td><td>${bar(prog(k))}<span class="note">${prog(k)}%</span></td><td>${ev.length} enviadas${pe?` · <span class="chip peach">${pe} por revisar</span>`:''}</td><td><span class="chip lilac">${['Observación','Práctica guiada','Supervisión'][sh.st]}</span></td><td>${ns?`<span class="chip ${ns[1]}">${ns[0]}</span>`:'—'}</td></tr>`}).join('')}</tbody></table></div><p class="note" style="margin-top:10px">Datos de ejemplo.</p>`}
+
+function vEvals(){const f=S.evf,list=S.evals.filter(e=>f==='all'||e.st===f);let e=S.evals.find(x=>x.id===S.selEval)||list[0];
+ const left=`<div class="card stack"><div class="seg2" role="group" aria-label="Filtro">${[['pend','Pendientes'],['rev','Revisadas'],['all','Todas']].map(x=>`<button class="${f===x[0]?'on':''}" data-act="evf" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${list.map(x=>`<button class="row ${x.id===(e&&e.id)?'lilac':''}" style="border:1px solid var(--line)" data-act="esel" data-id="${x.id}"><span class="t">${PEOPLE[x.p].n}<br><span class="note">${MODS.find(m=>m.id===x.m).t}</span></span><span class="chip ${x.st==='pend'?'peach':'mint'}">${x.st==='pend'?'Por revisar':'Revisada'}</span></button>`).join('')||'<p class="muted">No hay evaluaciones en este filtro.</p>'}</div>`;
+ if(!e)return `<h1>Evaluaciones</h1><div class="grid g21">${left}<div class="card muted">Elegí una evaluación para revisarla.</div></div>`;
+ const m=MODS.find(x=>x.id===e.m),sc=mcScore(e);
+ const mc=m.qz.map((q,i)=>`<div style="margin-bottom:12px"><b>${esc(q.q)}</b><div class="stack" style="margin-top:6px">${q.o.map((o,j)=>`<div class="opt ${j===q.a?'ok':(j===e.mc[i]?'no':'')}">${j===q.a?'✓':(j===e.mc[i]?'✗':'○')} <span>${esc(o)}${j===e.mc[i]?' <em class="note">(su respuesta)</em>':''}</span></div>`).join('')}</div></div>`).join('');
+ const cr=m.w.cr.map((c,i)=>`<div style="margin-bottom:8px"><div style="font-weight:700;margin-bottom:4px">${esc(c)}</div><div class="seg2">${CR.map(x=>`<button class="${e.cr[i]===x[0]?'on '+x[2]:''}" data-act="crit" data-c="${i}" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>`).join('');
+ return `<h1>Revisión de evaluación</h1><div class="grid g21">${left}<div class="stack"><div class="card"><b>${PEOPLE[e.p].n}</b> · ${m.t}</div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:12px"><h3>Opción múltiple</h3><span class="chip mint">${sc} de 2</span></div>${mc}</div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px"><h3>Respuesta escrita</h3><span class="chip ${e.st==='pend'?'peach':'mint'}">${e.st==='pend'?'Pendiente de revisión':'Revisada'}</span></div><p><b>${esc(m.w.q)}</b></p><p class="opt" style="margin:8px 0 14px;cursor:default;background:var(--sky)">${esc(e.w)}</p>${cr}<label style="font-weight:800;display:block;margin:12px 0 6px" for="fb">Tu devolución</label><textarea id="fb">${esc(e.fb)}</textarea><div style="margin-top:12px"><button class="btn dk" data-act="evsave">Guardar revisión</button></div></div></div></div>`}
+
+function vShad(){const p=S.shP,sh=S.shadow[p];
+ return `<h1>Registro de shadowing</h1><div class="seg2" style="margin-bottom:14px" role="group" aria-label="Ingresante">${Object.entries(PEOPLE).map(([k,x])=>`<button class="${k===p?'on':''}" data-act="shp" data-v="${k}">${x.n}</button>`).join('')}</div>
+ <div class="grid g21"><div class="stack"><div class="card c-sky" style="background:var(--sky);border:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><b>${PEOPLE[p].n} · Práctica guiada</b><select data-chg="shsit" aria-label="Situación observada">${SIT.map((s,i)=>`<option value="${i}" ${sh.sit===i?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="card stack">${[['r','Registro'],['c','Comunicación'],['d','Derivación']].map(c=>`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><b style="min-width:120px">${c[1]}</b><div class="seg2">${LV.map(l=>`<button class="${sh.lv[c[0]]===l[0]?'on '+l[2]:''}" data-act="lvl" data-c="${c[0]}" data-v="${l[0]}">${sh.lv[c[0]]===l[0]?'✓ ':''}${l[1]}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="card"><h3 style="margin-bottom:6px">Acompañamiento</h3><div class="stage">${['Observación','Práctica guiada','Supervisión'].map((s,i)=>`<button class="${i<sh.st?'done':i===sh.st?'now':''}" data-act="stage" data-v="${i}"><b>${i<sh.st?'✓':''}</b>${s}</button>`).join('')}</div></div></div>
+ <div class="card" style="align-self:start;background:var(--lilac);border:0"><h3 style="margin-bottom:8px">Observación de ${TR.luc.n}</h3><textarea id="obs" data-chg="obs" aria-label="Observación">${esc(sh.obs)}</textarea><div style="margin-top:12px"><button class="btn dk" data-act="assign">Asignar refuerzo ${ic('arrow',16)}</button></div><p class="note" style="margin-top:8px">Agrega a ${PEOPLE[p].n} al refuerzo "${esc(S.ref[0].topic)}".</p></div></div>`}
+
+function vRef(){const r=S.ref[0],n=r.items.length,done=r.items.filter(i=>i.sc!==null).length;
+ return `<h1>Seguimiento del refuerzo</h1><div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:12px">Plan de refuerzo</h3>${r.origin?`<p class="note" style="margin-bottom:12px">Este refuerzo nace del hallazgo "${esc(S.hall.find(h=>h.id===r.origin).t)}" (<a href="#hallazgos">ver hallazgo</a>).</p>`:'<p class="note" style="margin-bottom:12px">Todavía no está vinculado a un hallazgo. Se vincula desde Hallazgos.</p>'}<div class="steps">${['Detectar: evaluación, shadowing o calidad','Practicar: casos simulados','Verificar: gestiones supervisadas'].map((x,i)=>(i?'<i>→</i>':'')+`<span>${x}</span>`).join('')}</div></div>
+ <div class="grid g2"><div class="stack"><section class="hero" style="margin:0"><div><h2>${esc(r.topic)}</h2></div>${art('bub')}</section><div class="card"><p class="note">Práctica propuesta</p><h3 style="margin:4px 0 10px">${esc(r.task)}</h3>${bar(Math.round(100*done/n))}<p class="note" style="margin-top:6px">${done} de ${n} personas con resultado</p><p style="margin-top:14px"><b>Criterio de logro</b></p><p class="chip sky" style="margin-top:6px">${esc(r.crit)}</p></div></div>
+ <div class="stack"><div class="card"><h3 style="margin-bottom:10px">Resultados de la práctica</h3><div class="tw"><table><thead><tr><th>Participante</th><th>Resultado</th><th>Siguiente paso</th></tr></thead><tbody>${r.items.map((it,i)=>{const ns=nextSteps(it.sc);return `<tr><td><b>${PEOPLE[it.p].n}</b></td><td><select data-chg="refsc" data-i="${i}" aria-label="Resultado de ${PEOPLE[it.p].n}"><option value="">Pendiente</option>${[0,1,2].map(v=>`<option value="${v}" ${it.sc===v?'selected':''}>${v} de 2</option>`).join('')}</select></td><td><span class="chip ${ns[1]}">${ns[0]}</span></td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="card" style="background:var(--mint);border:0;display:flex;gap:14px;align-items:center">${ic('calendar',34)}<div><p class="note">Próximo paso</p><h3>Revisar el criterio en gestiones supervisadas</h3></div></div></div></div>`}
+
+/* ===== Vista ingresante ===== */
+function vRec(){const p=S.me,P=PEOPLE[p],ms=modsFor(p),nx=ms.find(m=>!S.done[p+':'+m.id]),ne=[...S.events].filter(e=>e.team==='Todos'||e.team===P.team).sort(ek)[0];
+ return `<section class="hero"><div><h1 class="hero-t" style="margin-bottom:6px">Hola, ${P.n.split(' ')[0]}</h1><h2>Tu onboarding en ${P.team}</h2><p class="sub">Empezás con cómo trabajamos y qué se espera de vos, y sumás producto, herramientas, accesos y tu módulo de equipo.</p>${nx?`<a class="btn dk" href="#modulo-${nx.id}">${nx.id==='m0'?'Empezar por tu bienvenida':'Seguir con '+nx.t} ${ic('arrow',16)}</a>`:'<span class="chip mint">Recorrido completo</span>'}</div>${art('key','big')}<span></span></section>
+ <h2 style="margin:6px 0 4px">Tu kit para gestionar desde el primer día</h2><p class="muted" style="margin-bottom:12px">Todo lo que necesitás tener a mano desde el comienzo. Cada tarjeta abre tu módulo de bienvenida.</p><div class="grid g3" style="margin-bottom:18px">${[['Cultura','Cómo trabajamos y qué valoramos.','lilac','home'],['Políticas internas','Qué podés y qué no podés prometer, registrar y compartir.','peach','clip'],['Voz y tono','Cómo escribir y qué decir.','sky','chat'],['Qué se espera de tu rol','Tus responsabilidades y tus primeras semanas.','mint','flag'],['Métricas','Cómo se miden tu trabajo y tu aprendizaje.','lilac','bars'],['Recursos','Dónde está cada herramienta y contacto.','peach','book']].map(k=>`<a class="card" style="text-decoration:none;display:flex;gap:12px;align-items:flex-start" href="#modulo-m0"><div class="ibox ${k[2]}">${ic(k[3]==='chat'?'users':k[3],24)}</div><div><b>${k[0]}</b><p class="note" style="margin-top:2px">${k[1]}</p></div></a>`).join('')}</div>
+ ${(()=>{const r=S.ref[0],it=r.items.find(i=>i.p===p);if(!it)return '';const ns=nextSteps(it.sc);return `<div class="card" style="margin-bottom:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="ibox peach">${ic('bolt',26)}</div><div style="flex:1;min-width:220px"><p class="note">Tu próxima práctica</p><h3>${esc(r.topic)}</h3><p class="muted">${esc(r.task)}. ${it.sc===null?'Todavía no la hiciste.':'Tu resultado: '+it.sc+' de 2.'}</p></div><span class="chip ${ns[1]}">${ns[0]}</span><a class="btn dk sm" href="#modulo-m6">Ir a la práctica ${ic('arrow',14)}</a></div>`})()}<h2 style="margin:6px 0 12px">Tu recorrido</h2><div class="grid g3">${ms.map(m=>`<article class="card mod"><div class="top c-${m.c}">${art(m.art)}</div><div class="bd"><h3>${m.t}</h3>${S.done[p+':'+m.id]?`<span class="chip mint" style="align-self:flex-start">${ic('check',14)} Completado</span>`:`<a class="btn soft sm" style="align-self:flex-start" href="#modulo-${m.id}">Abrir módulo ${ic('arrow',14)}</a>`}</div></article>`).join('')}</div>
+ ${ne?`<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="ibox lilac">${ic('calendar',26)}</div><div style="flex:1;min-width:180px"><p class="note">Tu próximo encuentro</p><h3>${esc(ne.t)} · ${TR[ne.w].n}</h3><p class="muted">${fday(ne.d)}, ${hh(ne.s)}–${hh(ne.s+ne.dur)}</p></div><button class="btn dk sm" data-act="ev" data-id="${ne.id}">Ver detalle</button></div>`:''}
+ <h2 style="margin:22px 0 12px">Tu primera semana</h2><div class="week5">${FW.map((d,i)=>`<div class="card"><h3 style="margin-bottom:8px">${d[0]}</h3>${d[1].map((t,j)=>`<label class="ck"><input type="checkbox" data-chg="wk" data-k="${p}:${i}:${j}" ${S.wk[p+':'+i+':'+j]?'checked':''}>${esc(t)}</label>`).join('')}</div>`).join('')}</div>`}
+
+function vHor(){const P=PEOPLE[S.me],evs=S.events.filter(e=>e.team==='Todos'||e.team===P.team).sort(ek);
+ return `<h1>Mis horarios</h1><div class="stack">${evs.map(e=>`<button class="row ${TR[e.w].c}" data-act="ev" data-id="${e.id}">${ic('video',18)}<span style="min-width:110px">${fday(e.d)}<br><span class="note">${hh(e.s)}–${hh(e.s+e.dur)}</span></span><span class="t">${esc(e.t)}<br><span class="note">${TR[e.w].n} · ${TR[e.w].role}</span></span><span class="chip">Ver Meet</span></button>`).join('')}</div>`}
+
+function vRes(){const p=S.me,ms=modsFor(p),sh=S.shadow[p],it=S.ref.flatMap(r=>r.items).find(i=>i.p===p);
+ return `<h1>Mis resultados</h1><div class="card tw"><table><thead><tr><th>Módulo</th><th>Visto</th><th>Opción múltiple</th><th>Respuesta escrita</th></tr></thead><tbody>${ms.map(m=>{const e=S.evals.find(x=>x.p===p&&x.m===m.id);return `<tr><td><b>${m.t}</b></td><td>${S.done[p+':'+m.id]?'✓':'—'}</td><td>${e?mcScore(e)+' de 2':'—'}</td><td>${e?(e.st==='pend'?'<span class="chip peach">Pendiente de revisión</span>':`<span class="chip mint">Revisada</span><br><span class="note">${esc(e.fb)}</span>`):'—'}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Shadowing</h3><p class="muted" style="margin:6px 0">Etapa: ${['Observación','Práctica guiada','Supervisión'][sh.st]}</p>${[['r','Registro'],['c','Comunicación'],['d','Derivación']].map(c=>`<p><b>${c[1]}:</b> ${(LV.find(l=>l[0]===sh.lv[c[0]])||[0,'Sin observar'])[1]}</p>`).join('')}${sh.obs?`<p class="note" style="margin-top:8px">${esc(sh.obs)}</p>`:''}</div>
+ <div class="card"><h3>Refuerzo</h3>${it?`<p style="margin:6px 0"><b>${esc(S.ref[0].topic)}</b></p><p>${esc(S.ref[0].task)}</p><p style="margin-top:8px"><span class="chip ${nextSteps(it.sc)[1]}">${nextSteps(it.sc)[0]}</span></p>`:'<p class="muted" style="margin-top:6px">No tenés refuerzos asignados.</p>'}</div></div>`}
+
+/* ===== Modales ===== */
+function openEv(id){const e=evBy(id);if(!e)return;const t=TR[e.w],mod=MODS.find(m=>m.t===e.t||e.t.indexOf(m.t)===0);
+ openM(`<div style="display:flex;justify-content:space-between;gap:10px"><h2>${esc(e.t)}</h2><button class="btn sm soft" data-act="mclose" aria-label="Cerrar">${ic('x',16)}</button></div>
+ <div class="row c-${t.c}" style="cursor:default;background:var(--${t.c})">${ic('calendar',18)}<span class="t">${fday(e.d)} · ${hh(e.s)}–${hh(e.s+e.dur)} (hora de Argentina)</span></div><p><b>Capacita:</b> ${t.n} (${t.role}) · <b>Equipo:</b> ${e.team}</p>
+ <div class="inv"><b>${ic('video',18)} Google Meet</b><code id="mlink" style="word-break:break-all">${meetUrl(e.id)}</code><p class="note">Enlace de ejemplo: el código es ficticio.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dk sm" href="https://meet.google.com/" target="_blank" rel="noopener">Abrir Google Meet</a><button class="btn soft sm" data-act="copy" data-src="#mlink">${ic('copy',14)} Copiar enlace</button></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dk sm" data-act="inv" data-id="${e.id}">${ic('mail',14)} Invitar por mail</button><a class="btn soft sm" href="${gcal(e)}" target="_blank" rel="noopener">Agregar a Google Calendar</a>${mod?`<a class="btn soft sm" href="#modulo-${mod.id}">Ver guía del módulo</a>`:''}${S.mode==='cap'?`<button class="btn ghost sm" data-act="evdel" data-id="${e.id}">Eliminar</button>`:''}</div>`)}
+
+function openInv(id){const e=evBy(id),t=TR[e.w],txt=`Invitación: ${e.t}\nCuándo: ${fday(e.d)}, ${hh(e.s)}–${hh(e.s+e.dur)} (hora de Argentina)\nGoogle Meet: ${meetUrl(e.id)}\nCapacita: ${t.n}\nEquipo: ${e.team}\n\nPara sumarla a tu calendario, abrí el enlace de Google Calendar que acompaña esta invitación.`;
+ openM(`<div style="display:flex;justify-content:space-between;gap:10px"><h2>Invitar por mail</h2><button class="btn sm soft" data-act="mclose" aria-label="Cerrar">${ic('x',16)}</button></div>
+ <div class="inv"><b style="font-size:17px">Invitación: ${esc(e.t)}</b><p><b>Cuándo</b><br>${fday(e.d)} · ${hh(e.s)}–${hh(e.s+e.dur)} (hora de Argentina)</p><p><b>Unirse con Google Meet</b><br><span class="muted">${meetUrl(e.id)}</span></p><p><b>Organiza</b> ${t.n} · Capacitación</p><div class="seg2"><button class="on" tabindex="-1">Sí</button><button tabindex="-1">No</button><button tabindex="-1">Quizás</button></div><p class="note">Vista de ejemplo de la invitación que recibe cada persona.</p></div>
+ <div class="f"><label for="emails">Correos de las personas invitadas (separados por coma)<input id="emails" data-chg="emails" placeholder="ana@ejemplo.com, camila@ejemplo.com"></label></div>
+ <textarea id="invtxt" readonly aria-label="Texto de la invitación">${esc(txt)}</textarea>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dk sm" data-act="copy" data-src="#invtxt">${ic('copy',14)} Copiar invitación</button><a id="gcl" class="btn soft sm" href="${gcal(e)}" target="_blank" rel="noopener" data-id="${e.id}">Crear en Google Calendar con invitados</a></div>
+ <p class="note">Google Calendar envía los mails y crea la videollamada real. Esta demo no envía correos.</p>`)}
+
+function openSheets(){const evs=visEvents(),tsv=rowsTSV(evs);
+ openM(`<div style="display:flex;justify-content:space-between;gap:10px"><h2>Pasar el cronograma a Sheets</h2><button class="btn sm soft" data-act="mclose" aria-label="Cerrar">${ic('x',16)}</button></div>
+ <p>Copiá la tabla y pegala en la celda A1 de una hoja de Google. Se reparte en columnas sola.</p><div class="tw" style="max-height:220px;overflow:auto"><table><thead><tr>${['Fecha','Día','Inicio','Fin','Capacitación','Capacitador/a','Equipo'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${evs.map(e=>`<tr><td>${e.d}</td><td>${DN[dOf(e.d).getDay()]}</td><td>${hh(e.s)}</td><td>${hh(e.s+e.dur)}</td><td>${esc(e.t)}</td><td>${TR[e.w].n}</td><td>${e.team}</td></tr>`).join('')}</tbody></table></div>
+ <textarea id="tsv" readonly style="min-height:60px" aria-label="Tabla para pegar en Sheets">${esc(tsv)}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn dk sm" data-act="copy" data-src="#tsv">${ic('copy',14)} Copiar para Sheets</button><a class="btn soft sm" href="https://sheets.new" target="_blank" rel="noopener">Abrir hoja nueva</a></div><p class="note">Respeta los filtros de equipo y capacitador. Incluye el enlace de Meet de ejemplo.</p>`,'wide')}
+
+function openNew(){const days=[0,1].flatMap(w=>wkDays(w)),hs=[];for(let s=9;s<=17.5;s+=.5)hs.push(s);
+ openM(`<div style="display:flex;justify-content:space-between;gap:10px"><h2>Nueva capacitación</h2><button class="btn sm soft" data-act="mclose" aria-label="Cerrar">${ic('x',16)}</button></div>
+ <form class="f" data-form="newev"><label>Título<input id="n-t" list="mt" required value="Casos simulados"><datalist id="mt">${MODS.map(m=>`<option value="${m.t}">`).join('')}</datalist></label>
+ <label>Día<select id="n-d">${days.map(d=>`<option value="${ymd(d)}">${fday(ymd(d))}</option>`).join('')}</select></label>
+ <label>Inicio<select id="n-s">${hs.map(s=>`<option value="${s}">${hh(s)}</option>`).join('')}</select></label>
+ <label>Duración<select id="n-u"><option value="0.5">30 min</option><option value="1">1 h</option><option value="1.5" selected>1 h 30</option><option value="2">2 h</option></select></label>
+ <label>Capacitador/a<select id="n-w">${Object.entries(TR).map(([k,t])=>`<option value="${k}">${t.n} · ${t.role}</option>`).join('')}</select></label>
+ <label>Equipo<select id="n-e"><option>Todos</option><option>Cuentas</option><option>Ventas</option></select></label><p id="n-err" class="err" role="alert"></p><button class="btn dk" type="submit">Agregar al cronograma</button></form>`)}
+/* ===== Hallazgos de calidad y seguimiento ===== */
+function vHall(){const h=S.hall.find(x=>x.id===S.selH)||S.hall[0],f=h.f||{},st=HST.find(s=>s[0]===h.st);
+ const fld=(k,l,ph)=>`<label>${l}<input data-chg="hf" data-f="${k}" value="${esc(f[k]||'')}" placeholder="${ph||''}"></label>`;
+ const list=S.hall.map(x=>{const s=HST.find(y=>y[0]===x.st);return `<button class="row ${x.id===h.id?'lilac':''}" style="border:1px solid var(--line)" data-act="hsel" data-id="${x.id}"><span class="t">${esc(x.t)}<br><span class="note">${esc(x.hip)}</span></span><span class="chip ${s[2]}">${s[1]}</span></button>`}).join('');
+ return `<h1>Hallazgos de calidad</h1><div class="card" style="margin-bottom:16px;background:var(--sky);border:0"><b>Qué es un gap.</b> Una diferencia entre lo que una persona necesita saber o hacer y lo que demuestra en una situación real. Estos temas son hipótesis de ejemplo, ficticias, para mostrar el método. Para confirmar un gap hace falta evidencia interna.</div>
+ <div class="grid g21"><div class="card stack">${list}</div><div class="stack"><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h3>${esc(h.t)}</h3><span class="chip ${st[2]}">${st[1]}</span></div>
+ <p><b>Posible gap a investigar:</b> ${esc(h.hip)}</p><p style="margin-top:6px"><b>Evidencia que buscaríamos:</b> ${esc(h.ev)}</p><p style="margin-top:6px"><b>Acción si se confirma:</b> ${esc(h.acc)}</p>
+ <p class="note" style="margin:12px 0 6px">Estado</p><div class="seg2">${HST.map(s=>`<button class="${h.st===s[0]?'on':''}" data-act="hst" data-v="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-bottom:4px">Registro del hallazgo</h3><p class="note" style="margin-bottom:10px">${h.id==='h1'?'Ejemplo ficticio de cómo se completa.':'Completalo cuando haya evidencia.'}</p>
+ <div class="f">${fld('sit','Situación')}${fld('esp','Conducta esperada')}${fld('ocu','Qué ocurrió')}${fld('evi','Evidencia')}
+ <div class="grid g2"><label>Casos afectados<input type="number" min="0" data-chg="hn" data-f="cas" value="${esc(h.cas)}"></label><label>Casos revisados del mismo tema<input type="number" min="0" data-chg="hn" data-f="rev" value="${esc(h.rev)}"></label></div>
+ ${fld('imp','Impacto')}<label>Causa por investigar<select data-chg="hcausa">${CAUSAS.map(c=>`<option value="${c[0]}" ${h.causa===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></label>${fld('rv','Revisión posterior')}</div>
+ <div class="card c-mint" style="background:var(--mint);border:0;margin-top:12px"><b>La causa decide la acción:</b> ${ACCS[h.causa]}</div>
+ ${h.causa==='conoc'?`<div style="margin-top:12px"><button class="btn dk" data-act="hlink">Vincular al plan de refuerzo</button></div>`:''}</div></div></div>`}
+
+function vSeg(){const ev=S.evals,tot=ev.length*2,ok=ev.reduce((n,e)=>n+mcScore(e),0),it=S.ref[0].items,con=it.filter(i=>i.sc!==null),full=it.filter(i=>i.sc===2).length;
+ const lv=Object.values(S.shadow).flatMap(s=>Object.values(s.lv)).filter(Boolean),au=lv.filter(x=>x==='auto').length,cnt=k=>S.hall.filter(h=>h.st===k).length;
+ const rows=[['Antes','Qué sabe y qué errores aparecen en los casos.',tot?`${ok} de ${tot} respuestas correctas en las evaluaciones enviadas.`:'Sin evaluaciones enviadas.'],
+ ['Al terminar','Si resuelve una situación equivalente y explica su decisión.',con.length?`${con.length} de ${it.length} personas con resultado; ${full} con 2 de 2 en el refuerzo.`:'Sin resultados de práctica.'],
+ ['En la operación','Si consulta la fuente, informa correctamente y registra lo necesario.',lv.length?`${au} de ${lv.length} criterios observados en nivel Autónoma (shadowing).`:'Sin observaciones.'],
+ ['Seguimiento','Si disminuye la recurrencia del error y la mejora se sostiene.','Sin datos: se revisan casos nuevos del mismo tema una o dos semanas después.']];
+ return `<h1>Seguimiento</h1><div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:12px">Del hallazgo a la mejora</h3><div class="steps">${['Detectar','Diagnosticar','Intervenir','Practicar','Comprobar transferencia'].map((x,i)=>(i?'<i>→</i>':'')+`<span>${x}</span>`).join('')}</div>
+ <p class="note" style="margin-top:12px">Hallazgos: ${cnt('hip')} hipótesis · ${cnt('inv')} en investigación · ${cnt('conf')} confirmados · ${cnt('desc')} descartados.</p></div>
+ <div class="card tw"><table><thead><tr><th>Momento</th><th>Qué queremos saber</th><th>Lo que muestra esta demo</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Cómo se medirían los resultados</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Errores sobre casos auditados del mismo tema, no solo la cantidad de errores.</li><li>Derivaciones justificadas e injustificadas por separado: derivar bien puede ser la conducta esperada.</li><li>CSAT y recontactos dan contexto, pero no demuestran por sí solos que la capacitación causó la mejora.</li></ul><p class="note" style="margin-top:10px">Los datos de esta pantalla salen de la demo y son de ejemplo.</p></div>`}
+/* ===== Acciones ===== */
+const ACT={
+mclose:()=>closeM(),mback:(b,e)=>{if(e.target===b)closeM()},
+mode:b=>{S.mode=b.dataset.m;save();location.hash=S.mode==='ing'?'recorrido':'resumen';render()},
+reset:()=>{S=seed();upd();toast('Demo reiniciada')},
+ev:b=>openEv(b.dataset.id),inv:b=>openInv(b.dataset.id),newev:()=>openNew(),sheets:()=>openSheets(),
+evdel:b=>{S.events=S.events.filter(e=>e.id!==b.dataset.id);closeM();upd();toast('Capacitación eliminada')},
+wk:b=>{S.week=Math.max(0,Math.min(1,S.week+ +b.dataset.d));upd()},
+copy:b=>{const el=$(b.dataset.src);copy(el.value!==undefined&&el.tagName==='TEXTAREA'?el.value:el.textContent)},
+case:b=>{S.cases[S.me+':'+b.dataset.m]=+b.dataset.i;upd()},
+seen:b=>{const k=S.me+':'+b.dataset.m;S.done[k]=S.done[k]?0:1;upd()},
+evf:b=>{S.evf=b.dataset.v;S.selEval=null;upd()},esel:b=>{S.selEval=b.dataset.id;upd()},
+crit:b=>{const e=S.evals.find(x=>x.id===S.selEval);if(e){e.cr[b.dataset.c]=+b.dataset.v;upd()}},
+evsave:()=>{const e=S.evals.find(x=>x.id===S.selEval);if(!e)return;e.fb=$('#fb').value;e.st='rev';save();S.evf='all';render();toast('Revisión guardada')},
+hsel:b=>{S.selH=b.dataset.id;upd()},hst:b=>{S.hall.find(x=>x.id===S.selH).st=b.dataset.v;upd()},
+hlink:()=>{const h=S.hall.find(x=>x.id===S.selH);S.ref[0].origin=h.id;upd();toast('Refuerzo vinculado al hallazgo')},
+shp:b=>{S.shP=b.dataset.v;upd()},lvl:b=>{S.shadow[S.shP].lv[b.dataset.c]=b.dataset.v;upd()},stage:b=>{S.shadow[S.shP].st=+b.dataset.v;upd()},
+assign:()=>{const o=$('#obs');if(o)S.shadow[S.shP].obs=o.value;const r=S.ref[0];if(r.items.some(i=>i.p===S.shP)){toast('Ya está en el refuerzo');save();return}r.items.push({p:S.shP,sc:null});upd();toast('Refuerzo asignado a '+PEOPLE[S.shP].n)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b,e)});
+document.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)return;
+ if(c==='me'){S.me=t.value;upd()}else if(c==='fteam'){S.fTeam=t.value;upd()}else if(c==='ftr'){S.fTr=t.value;upd()}
+ else if(c==='chk'){S.chk[t.dataset.k]=t.checked?1:0;save()}else if(c==='wk'){S.wk[t.dataset.k]=t.checked?1:0;save()}
+ else if(c==='refsc'){S.ref[0].items[+t.dataset.i].sc=t.value===''?null:+t.value;upd()}
+ else if(c==='hf'){const h=S.hall.find(x=>x.id===S.selH);h.f=h.f||{};h.f[t.dataset.f]=t.value;save()}
+ else if(c==='hn'){S.hall.find(x=>x.id===S.selH)[t.dataset.f]=t.value;save()}
+ else if(c==='hcausa'){S.hall.find(x=>x.id===S.selH).causa=t.value;upd()}
+ else if(c==='shsit'){S.shadow[S.shP].sit=+t.value;upd()}else if(c==='obs'){S.shadow[S.shP].obs=t.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id==='emails'){const a=$('#gcl');if(a)a.href=gcal(evBy(a.dataset.id),e.target.value.replace(/\s+/g,''))}});
+document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(!f)return;e.preventDefault();
+ if(f==='eval'){const id=e.target.dataset.m,m=MODS.find(x=>x.id===id),fd=new FormData(e.target),mc=m.qz.map((q,i)=>+fd.get('q'+i)),w=$('#wans').value.trim();
+  if(!w){toast('Escribí tu respuesta');return}S.evals=S.evals.filter(x=>!(x.p===S.me&&x.m===id));S.evals.push({id:'e'+(S.nid++),p:S.me,m:id,mc,w,st:'pend',fb:'',cr:{}});save();location.hash='mis-resultados';toast('Evaluación enviada')}
+ if(f==='newev'){const g=i=>$('#'+i).value,ne={id:'ev'+(S.nid++),t:g('n-t').trim(),w:g('n-w'),team:g('n-e'),d:g('n-d'),s:+g('n-s'),dur:+g('n-u')};
+  if(ne.s+ne.dur>18){$('#n-err').textContent='La capacitación termina después de las 18:00.';return}
+  const cf=S.events.find(x=>x.d===ne.d&&x.s<ne.s+ne.dur&&ne.s<x.s+x.dur&&(x.w===ne.w||x.team==='Todos'||ne.team==='Todos'||x.team===ne.team));
+  if(cf){$('#n-err').textContent='Se superpone con "'+cf.t+'" ('+hh(cf.s)+'–'+hh(cf.s+cf.dur)+', '+TR[cf.w].n+'). Elegí otro horario.';return}
+  S.events.push(ne);S.week=Math.max(0,Math.min(1,Math.floor((dOf(ne.d)-new Date(2026,10,30))/604800000)));closeM();upd();toast('Capacitación agregada')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+render();
+</script>
+
+</body></html>
